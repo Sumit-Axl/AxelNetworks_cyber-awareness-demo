@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Warning</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: black;
+      color: red;
+      font-family: monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    #message {
+      font-size: 60px;
+      font-weight: bold;
+      animation: flash 0.5s infinite;
+    }
+
+    @keyframes flash {
+      50% {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="message">YOU ARE HACKED</div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById("message").innerHTML = "SYSTEM SAFE";
+      document.getElementById("message").style.color = "lime";
+      document.getElementById("message").style.animation = "none";
+
+      // Attempt to close if the browser allows it
+      setTimeout(() => {
+        window.close();
+      }, 2000);
+
+    }, 5000);
+  </script>
+</body>
+</html>
